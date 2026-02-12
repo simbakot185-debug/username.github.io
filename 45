@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Нажми сюда</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        color: red;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+    button {
+        padding: 20px 40px;
+        font-size: 24px;
+        cursor: pointer;
+        background: red;
+        color: white;
+        border: none;
+        border-radius: 10px;
+    }
+    h1 {
+        animation: blink 0.5s infinite;
+    }
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>⚠ СЕКРЕТНЫЙ ФАЙЛ ⚠</h1>
+<button onclick="start()">Открыть</button>
+
+<audio id="audio" loop>
+    <source src="sound.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function start() {
+    const audio = document.getElementById("audio");
+    audio.volume = 1.0; // максимум
+    audio.play();
+
+    document.body.style.background = "white";
+
+    setInterval(() => {
+        document.body.style.background =
+            document.body.style.background === "black" ? "white" : "black";
+    }, 100);
+}
+</script>
+
+</body>
+</html>
